@@ -5,7 +5,9 @@ import { useStore } from '../store';
 import { href } from '../router';
 import { toast } from '../toast';
 import { BackLink, Header, IconTile, Segmented, Sheet } from '../ui';
-import { CURRENCIES, defaultCategories } from '../seed';
+import { defaultCategories } from '../seed';
+import { regionForSymbol } from '../currency';
+import { CurrencyPicker } from './CurrencyPicker';
 import type { AppData, NotifySettings } from '../types';
 import { changePasscode, checkPasscode, exportBackup, getMeta, importBackup, setMeta, wipeVault } from '../vault';
 import { biometricAvailable, biometricEnabled, BioName, bioName, disableBiometric, enableBiometric, isIOS, isNativeApp, refreshBiometric } from '../biometric';
@@ -158,17 +160,14 @@ export function Profile() {
             </span>
             <Switch label="Hide amounts" checked={hidden} onChange={toggleHidden} />
           </div>
-          <label className="row">
+          <div className="row" style={{ flexWrap: 'wrap' }}>
             <IconTile icon="cash" color="#087F5B" />
             <span className="row-main">
-              <span className="row-title">Currency symbol</span>
+              <span className="row-title">Currency</span>
+              <span className="row-sub">Changes the symbol only; amounts aren't converted</span>
             </span>
-            <select className="input" style={{ width: 96, height: 42 }} value={s.currency} onChange={(e) => setSettings({ currency: e.target.value })}>
-              {CURRENCIES.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </label>
+            <CurrencyPicker compact region={s.country ?? regionForSymbol(s.currency)} symbol={s.currency} onPick={(o) => setSettings({ currency: o.symbol, currencyCode: o.code, country: o.region })} />
+          </div>
         </div>
       </section>
 

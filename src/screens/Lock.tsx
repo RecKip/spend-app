@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ask } from '../confirm';
 import { Icon } from '../icons';
 import { Keypad, Segmented } from '../ui';
-import { CURRENCIES, emptyData, guessCurrency, sampleData } from '../seed';
+import { emptyData, sampleData } from '../seed';
+import { deviceRegion, optionFor } from '../currency';
+import { CurrencyPicker } from './CurrencyPicker';
 import type { AppData } from '../types';
 import { createVault, getMeta, hasVault, importBackup, openVault, wipeVault, type Session } from '../vault';
 import { bioName, biometricEnabled, disableBiometric, unlockWithBiometric } from '../biometric';
@@ -216,7 +218,8 @@ function Unlock({ onOpen, onReset }: { onOpen: (s: Session, d: AppData) => void;
 
 function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Session, d: AppData) => void; onRestored: () => void; startSignIn?: boolean }) {
   const [name, setName] = useState('');
-  const [currency, setCurrency] = useState(guessCurrency);
+  const [region, setRegion] = useState(deviceRegion);
+  const cur = optionFor(region)!;
   const [kind, setKind] = useState<'pin' | 'password'>('pin');
   const [pin, setPin] = useState('');
   const [pin2, setPin2] = useState('');
@@ -251,7 +254,7 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
     setBusy(true);
     try {
       const n = name.trim() || 'there';
-      const data = sample ? sampleData(n, currency) : emptyData(n, currency);
+      const data = sample ? sampleData(n, cur.symbol, cur.code, cur.region) : emptyData(n, cur.symbol, cur.code, cur.region);
       const session = await createVault(pin, data, kind);
       onOpen(session, data);
     } catch (err) {
@@ -315,14 +318,10 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
           <span>Your name</span>
           <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Fahad" autoComplete="given-name" />
         </label>
-        <label className="field">
-          <span>Currency</span>
-          <select className="input" value={currency} onChange={(e) => setCurrency(e.target.value)}>
-            {CURRENCIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
-        </label>
+        <div className="field">
+          <span>Country and currency</span>
+          <CurrencyPicker region={region} symbol={cur.symbol} onPick={(o) => setRegion(o.region)} />
+        </div>
         <Segmented<'pin' | 'password'>
           label="Lock type"
           value={kind}

@@ -70,7 +70,9 @@ export interface Debt {
 
 export interface Settings {
   name: string;
-  currency: string;
+  currency: string; // symbol shown before amounts
+  currencyCode?: string; // ISO code, e.g. PKR
+  country?: string; // ISO country code, e.g. PK
   email?: string;
   phone?: string;
   photo?: string; // small JPEG data URL, stored inside the encrypted vault

@@ -1,28 +1,6 @@
 import type { Account, AppData, Budget, Category, Debt, Txn } from './types';
 import { addDays, startOfMonth, uid } from './utils';
-
-export const CURRENCIES = ['Rs', '$', '€', '£', 'AED', 'SAR', '₹'];
-
-const EURO = new Set(['AT', 'BE', 'CY', 'DE', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PT', 'SI', 'SK']);
-/** A sensible starting currency from the device's region; the person can change it. */
-export function guessCurrency(): string {
-  let region = '';
-  try {
-    region = (new Intl.Locale(navigator.language).maximize().region ?? '').toUpperCase();
-  } catch {
-    /* older browsers */
-  }
-  if (region === 'PK') return 'Rs';
-  if (region === 'IN') return '₹';
-  if (region === 'AE') return 'AED';
-  if (region === 'SA') return 'SAR';
-  if (region === 'GB') return '£';
-  if (EURO.has(region)) return '€';
-  return '$';
-}
-
-/** Sample amounts are written in rupees; scale them to look natural in other currencies. */
-const SCALE: Record<string, number> = { Rs: 1, '₹': 0.35, AED: 0.1, SAR: 0.1, $: 0.025, '€': 0.025, '£': 0.02 };
+import { sampleScale } from './currency';
 
 export function defaultCategories(): Category[] {
   const e = (name: string, icon: Category['icon'], color: string): Category => ({ id: uid(), name, type: 'expense', icon, color });
@@ -46,10 +24,10 @@ export function defaultCategories(): Category[] {
   ];
 }
 
-export function emptyData(name: string, currency: string): AppData {
+export function emptyData(name: string, currency: string, currencyCode?: string, country?: string): AppData {
   return {
     version: 1,
-    settings: { name, currency },
+    settings: { name, currency, currencyCode, country },
     accounts: [
       { id: uid(), name: 'Cash', kind: 'cash', initial: 0 },
       { id: uid(), name: 'Bank account', kind: 'bank', initial: 0 },
@@ -62,12 +40,12 @@ export function emptyData(name: string, currency: string): AppData {
 }
 
 /** Realistic-looking sample data for trying the app out. */
-export function sampleData(name: string, currency: string): AppData {
+export function sampleData(name: string, currency: string, currencyCode = 'PKR', country?: string): AppData {
   const categories = defaultCategories();
   const c = (n: string) => categories.find((x) => x.name === n)!.id;
-  const k = SCALE[currency] ?? 1;
+  const k = sampleScale(currencyCode);
   const round = (n: number) => {
-    if (k >= 1) return Math.round(n / 10) * 10;
+    if (k >= 1) return Math.round((n * k) / 10) * 10;
     const v = n * k;
     return v >= 100 ? Math.round(v) : Math.round(v * 2) / 2;
   };
@@ -122,5 +100,5 @@ export function sampleData(name: string, currency: string): AppData {
     { id: uid(), person: 'Sam', kind: 'borrowed', amount: round(5000), date: addDays(now, -4).toISOString(), due: addDays(now, 15).toISOString(), settled: false },
   ];
 
-  return { version: 1, settings: { name, currency }, accounts, categories, txns, budgets, debts };
+  return { version: 1, settings: { name, currency, currencyCode, country }, accounts, categories, txns, budgets, debts };
 }
