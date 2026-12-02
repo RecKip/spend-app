@@ -30,6 +30,11 @@ code=$(call -X POST "$AUTH:createAuthUri?key=$KEY" -H 'Content-Type: application
   -d '{"providerId":"google.com","continueUri":"http://localhost"}')
 if [ "$code" = 200 ] && [ -n "$(j "d.get('authUri','')")" ]; then ok "Google sign-in is turned on"; else bad "Google sign-in" "$(cat /tmp/out.json)"; fi
 
+# Google sign-in on the website only works from an authorized domain.
+code=$(call -X POST "$AUTH:createAuthUri?key=$KEY" -H 'Content-Type: application/json' \
+  -d '{"providerId":"google.com","continueUri":"https://fahadrazacc.github.io/ledgerly-app/app/"}')
+if [ "$code" = 200 ]; then ok "fahadrazacc.github.io is an authorized domain (Google sign-in on the website)"; else bad "Add fahadrazacc.github.io to Authentication → Settings → Authorized domains" "$(cat /tmp/out.json)"; fi
+
 if [ -n "$TOKEN" ]; then
   code=$(call -X PATCH "$DOCS/users/$UID_" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
     -d '{"fields":{"check":{"stringValue":"ok"}}}')
