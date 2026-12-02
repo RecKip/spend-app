@@ -1,0 +1,15 @@
+name: Check Firebase setup
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/cloud/firebase.ts', 'firestore.rules', 'android/app/google-services.json', 'tool/cloud_check.sh', '.github/workflows/cloud-check.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check sign-in, Firestore, rules, contact form, Drive API and Android SHA-1
+        run: tool/cloud_check.sh
