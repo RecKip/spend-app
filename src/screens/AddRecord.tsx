@@ -6,7 +6,7 @@ import { useStore } from '../store';
 import { go, href } from '../router';
 import { AccountTile, CatTile, IconTile, Segmented, Sheet } from '../ui';
 import type { AppData, RecordType, Txn } from '../types';
-import { toDateInput, uid } from '../utils';
+import { balanceOf, money, toDateInput, uid } from '../utils';
 import { evaluate, hasOp, press as calcPress } from '../calc';
 import { budgetAlert, nextDue, notifyNow } from '../notify';
 import { toast } from '../toast';
@@ -166,8 +166,13 @@ export function AddRecord({ id, reminderId, from, presetType, presetEvent, prese
         .map((a) => (
           <button key={a.id} type="button" className={`choice ${a.id === value ? 'on' : ''}`} aria-pressed={a.id === value} onClick={() => pick(a.id)}>
             <AccountTile account={a} size={26} />
-            {a.name}
-            {a.archived ? ' (inactive)' : ''}
+            <span className="choice-text">
+              <span>
+                {a.name}
+                {a.archived ? ' (inactive)' : ''}
+              </span>
+              <span className={`choice-bal ${balanceOf(data, a.id) < 0 ? 'neg' : ''}`}>{money(balanceOf(data, a.id), cur)}</span>
+            </span>
           </button>
         ))}
       {accounts.length === 0 && (

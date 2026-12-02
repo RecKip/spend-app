@@ -6,7 +6,7 @@ import { href } from "../router";
 import { AccountTile, CatTile, Empty, Progress } from "../ui";
 import { CumulativeLine, Donut, PairBars } from "../charts";
 import { RecordRow } from "./RecordRow";
-import { dueLabel } from "./Reminders";
+import { dueLabel, dueStyle } from "./Reminders";
 import { upcoming } from "../notify";
 import {
   addMonths,
@@ -517,10 +517,7 @@ export function Dashboard() {
                           <span className="row-title">{r.title}</span>
                           <span
                             className="row-sub"
-                            style={{
-                              fontWeight: 700,
-                              color: due.late ? "var(--exp)" : "var(--accent)",
-                            }}
+                            style={dueStyle(due)}
                           >
                             {due.text}
                             {r.amount ? ` · ${money(r.amount, cur)}` : ""}

@@ -5,7 +5,7 @@ import { EventsHomeCard } from './Events';
 import { href } from '../router';
 import { AccountTile, CatTile, Empty, IconTile, Progress } from '../ui';
 import { upcoming } from '../notify';
-import { dueLabel } from './Reminders';
+import { dueLabel, dueStyle } from './Reminders';
 import { RecordRow } from './RecordRow';
 import { Avatar } from './Profile';
 import { addMonths, balanceOf, money, monthShort, spentInCategory, startOfMonth, sums, totalBalance, byNewest, budgetsFor } from '../utils';
@@ -109,7 +109,7 @@ export function Home() {
                         <CatTile cat={data.categories.find((c) => c.id === r.categoryId)} size={38} />
                         <span className="row-main">
                           <span className="row-title">{r.title}</span>
-                          <span className="row-sub" style={{ fontWeight: 700, color: due.late ? 'var(--exp)' : 'var(--accent)' }}>
+                          <span className="row-sub" style={dueStyle(due)}>
                             {due.text}
                             {r.amount ? ` · ${money(r.amount, cur)}` : ''}
                           </span>

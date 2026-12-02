@@ -19,10 +19,21 @@ export function dueLabel(iso: string) {
   day.setHours(0, 0, 0, 0);
   const diff = Math.round((day.getTime() - today.getTime()) / 86_400_000);
   const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  if (diff < 0) return { text: diff === -1 ? 'Overdue · yesterday' : `Overdue · ${-diff} days`, late: true };
+  const date = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  if (diff < 0) return { text: diff === -1 ? 'Overdue · yesterday' : `Overdue · ${-diff} days`, late: true, soon: false };
   if (diff === 0) return { text: `Due today, ${time}`, late: false, soon: true };
   if (diff === 1) return { text: `Due tomorrow, ${time}`, late: false, soon: true };
-  return { text: `Due ${d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`, late: false };
+  if (diff <= DUE_SOON_DAYS) return { text: `Due in ${diff} days · ${date}`, late: false, soon: true };
+  return { text: `Due ${date}`, late: false, soon: false };
+}
+
+/** Reminders due within this many days show in orange. */
+export const DUE_SOON_DAYS = 3;
+
+/** Normal text until a reminder is near (orange), then red once it's overdue. */
+export function dueStyle(due: { late: boolean; soon: boolean }, active = true): React.CSSProperties | undefined {
+  if (!active || (!due.late && !due.soon)) return undefined;
+  return { fontWeight: 700, color: due.late ? 'var(--due-late)' : 'var(--due-soon)' };
 }
 
 export function NotificationBanner() {
@@ -67,7 +78,7 @@ export function Reminders() {
             <span className="row-title" style={{ fontWeight: 700 }}>
               {r.title}
             </span>
-            <span className={`row-sub ${r.active && due.late ? 'exp' : ''}`} style={r.active && (due.late || due.soon) ? { fontWeight: 700, color: due.late ? 'var(--exp)' : 'var(--accent)' } : undefined}>
+            <span className="row-sub" style={dueStyle(due, r.active)}>
               {r.active ? due.text : 'Done'} · {REPEAT_LABEL[r.repeat]}
               {r.amount ? ` · ${money(r.amount, cur)}` : ''}
             </span>
