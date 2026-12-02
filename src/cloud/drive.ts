@@ -29,8 +29,11 @@ export interface DriveFile {
 }
 
 export async function listDriveBackups(): Promise<DriveFile[]> {
-  const r = await api(`/drive/v3/files?spaces=appDataFolder&orderBy=createdTime%20desc&pageSize=50&fields=files(id,name,createdTime,size)`);
-  return ((await r.json()).files ?? []) as DriveFile[];
+  // The app folder is shared with the other apps in this Firebase project (e.g. PassKey Vault),
+  // so only list (and tidy up) Ledgerly's own backup files.
+  const q = encodeURIComponent("name contains 'ledgerly-backup-' and trashed = false");
+  const r = await api(`/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=createdTime%20desc&pageSize=50&fields=files(id,name,createdTime,size)`);
+  return (((await r.json()).files ?? []) as DriveFile[]).filter((f) => f.name.startsWith('ledgerly-backup-'));
 }
 
 export async function backupToDrive(): Promise<DriveFile> {
