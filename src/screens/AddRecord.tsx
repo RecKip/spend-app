@@ -56,6 +56,8 @@ export function AddRecord({ id, reminderId, from, presetType, presetEvent, prese
   const [eventTouched, setEventTouched] = useState(!!existing || !!presetEvent);
   const ev = events.find((e) => e.id === eventId);
   const [error, setError] = useState('');
+  // While the phone keyboard is open (typing a note), the bottom Save button steps aside; the tick at the top still saves.
+  const [typing, setTyping] = useState(false);
 
   const cats = data.categories.filter((c) => c.type === (type === 'income' ? 'income' : 'expense') && (!c.archived || c.id === categoryId));
   const cat = data.categories.find((c) => c.id === categoryId);
@@ -190,7 +192,11 @@ export function AddRecord({ id, reminderId, from, presetType, presetEvent, prese
   };
 
   return (
-    <main className="screen no-nav narrow add-screen">
+    <main
+      className={`screen no-nav narrow add-screen ${typing ? 'typing' : ''}`}
+      onFocus={(e) => setTyping(isTextField(e.target))}
+      onBlur={() => setTyping(false)}
+    >
       <header className="head">
         <a className="btn-icon" href={href(from)} aria-label="Close">
           <Icon name="close" />
@@ -433,3 +439,5 @@ function ChoiceStrip({ label, selected, children }: { label: string; selected?: 
     </div>
   );
 }
+
+const isTextField = (el: EventTarget) => el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && ['text', 'search', ''].includes(el.type));

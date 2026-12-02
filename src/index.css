@@ -323,7 +323,7 @@ button[aria-label$=" up"] svg { transform: rotate(180deg); }
 }
 
 /* Add record: fits one phone screen, Save always reachable */
-.add-screen { gap: 8px; padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: 0; }
+.add-screen { gap: 8px; padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: 0; min-height: 100svh; }
 .add-screen .amount .val { font-size: 40px; }
 .add-screen .keypad button { height: 46px; font-size: 20px; }
 .add-screen .keypad { gap: 6px; }
@@ -331,7 +331,7 @@ button[aria-label$=" up"] svg { transform: rotate(180deg); }
 .note-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; }
 .pick-btn.compact { min-height: 46px; padding: 0 12px; gap: 8px; color: var(--muted); }
 .pick-btn.compact input { font-size: 14px; }
-.save-bar { position: sticky; bottom: 0; z-index: 5; padding: 8px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 14px); }
+.save-bar { margin-top: auto; z-index: 5; padding: 8px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--bg) 14px); }
 .ev-tag { font-weight: 700; }
 
 /* AI */
@@ -429,3 +429,6 @@ a.cat-row { color: inherit; text-decoration: none; }
 .choice-bal { font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .choice-bal.neg { color: var(--exp); }
 .choice:has(.choice-bal) { height: 48px; }
+.bud-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bud-bar > span { display: block; height: 100%; border-radius: 5px; }
+.add-screen.typing .save-bar { display: none; }

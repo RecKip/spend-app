@@ -38,7 +38,7 @@ export function Budgets() {
       </header>
 
       {overall ? (
-        <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <a className="card" href={href('budget?id=income')} aria-label="Monthly budget: see this month's spending" style={{ display: 'flex', alignItems: 'center', gap: 18, color: 'inherit', textDecoration: 'none' }}>
           <div style={{ position: 'relative', width: 104, height: 104, flexShrink: 0 }}>
             <svg role="img" aria-label={`${Math.round(oPct)}% of monthly budget used`} width="104" height="104" viewBox="0 0 104 104" style={{ transform: 'rotate(-90deg)' }}>
               <circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" strokeWidth="12" />
@@ -76,7 +76,7 @@ export function Budgets() {
               </span>
             )}
           </div>
-        </div>
+        </a>
       ) : (
         <div className="card">
           <Empty
@@ -104,7 +104,7 @@ export function Budgets() {
               const left = b.limit - spent;
               const over = left < 0;
               return (
-                <button key={b.id} className="row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8, padding: '14px 0' }} onClick={() => setEditing(b)}>
+                <a key={b.id} className="row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8, padding: '14px 0' }} href={href(`budget?id=${b.id}`)}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <CatTile cat={cat} size={38} />
                     <span className="row-main">
@@ -121,7 +121,7 @@ export function Budgets() {
                     </span>
                   </div>
                   <Progress pct={(spent / b.limit) * 100} color={over ? '#E8590C' : cat!.color} />
-                </button>
+                </a>
               );
             })}
           </div>
@@ -146,7 +146,7 @@ export function Budgets() {
   );
 }
 
-function BudgetSheet(props: { budget: Budget | null; onClose: () => void; onSave: (b: Budget) => void; onDelete: (id: string) => void }) {
+export function BudgetSheet(props: { budget: Budget | null; onClose: () => void; onSave: (b: Budget) => void; onDelete: (id: string) => void }) {
   const { data, cur } = useStore();
   const existing = props.budget && props.budget.id ? props.budget : null;
   const thisMonth = monthKey(new Date());

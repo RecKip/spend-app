@@ -5,8 +5,9 @@ import { go, href } from '../router';
 import { AccountTile, BackLink, CatTile, Empty, Header, Segmented, Sheet } from '../ui';
 import { AccountSheet } from './Accounts';
 import { CategorySheet } from './Categories';
+import { BudgetSheet } from './Budgets';
 import { RecordRow } from './RecordRow';
-import { addDays, addMonths, dayKey, dayLabel, inRange, money, monthLabel, startOfDay, startOfMonth, startOfWeek, toDateInput, byNewest, balanceOf } from '../utils';
+import { addDays, addMonths, dayKey, dayLabel, inRange, money, monthLabel, startOfDay, startOfMonth, startOfWeek, toDateInput, byNewest, balanceOf, budgetsFor } from '../utils';
 import type { Txn } from '../types';
 
 type Filter = 'all' | 'expense' | 'income' | 'transfer';
@@ -64,29 +65,39 @@ export function Records({
   account: initialAccount,
   accountView,
   categoryView,
+  budgetView,
   back = 'home',
 }: {
   account: string | null;
   accountView?: string;
   categoryView?: string;
+  budgetView?: string;
   back?: string;
 }) {
   const { data, cur, update } = useStore();
   const [period, setPeriod] = useState<Period>(accountView || categoryView ? 'all' : 'month');
+  const [anchorInit] = useState(() => {
+    const m = budgetView ? data.budgets.find((b) => b.id === budgetView)?.month : undefined;
+    return m ? new Date(`${m}-15T12:00`) : new Date();
+  });
   const [editing, setEditing] = useState(false);
-  const [anchor, setAnchor] = useState(() => new Date());
+  const [anchor, setAnchor] = useState(anchorInit);
   const [custom, setCustom] = useState(() => ({ from: addDays(new Date(), -29), to: new Date() }));
   const [customOpen, setCustomOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [accountId, setAccountId] = useState<string>(accountView ?? initialAccount ?? 'all');
   const account = accountView ? data.accounts.find((a) => a.id === accountView) : undefined;
   const category = categoryView ? data.categories.find((c) => c.id === categoryView) : undefined;
-  const subject = account ?? category; // set when this is one account's or one category's page
-  const selfPath = account ? `account?id=${account.id}&back=${back}` : category ? `category?id=${category.id}&back=${back}` : 'records';
+  const { start, end } = periodRange(period, anchor, custom);
+  // A budget's page follows one month at a time; the overall budget (id 'income') covers all spending.
+  const budget = budgetView ? budgetsFor(data, start).find((b) => b.id === budgetView) : undefined;
+  const budgetCat = budgetView && budgetView !== 'income' ? data.categories.find((c) => c.id === data.budgets.find((b) => b.id === budgetView)?.categoryId) : undefined;
+  const budgetTitle = budgetView ? (budgetView === 'income' ? 'Monthly budget' : `${budgetCat?.name ?? 'Category'} budget`) : '';
+  const subject = account ?? category ?? (budgetView && (budgetView === 'income' || budgetCat) ? { name: budgetTitle } : undefined);
+  const selfPath = account ? `account?id=${account.id}&back=${back}` : category ? `category?id=${category.id}&back=${back}` : budgetView ? `budget?id=${budgetView}` : 'records';
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
 
-  const { start, end } = periodRange(period, anchor, custom);
   const isCurrent = end.getTime() > Date.now();
 
   const list = useMemo(() => {
@@ -96,6 +107,7 @@ export function Records({
       .filter((t) => filter === 'all' || t.type === filter)
       .filter((t) => accountId === 'all' || t.accountId === accountId || t.toAccountId === accountId)
       .filter((t) => !categoryView || t.categoryId === categoryView)
+      .filter((t) => !budgetView || (t.type === 'expense' && (budgetView === 'income' || t.categoryId === budgetCat?.id)))
       .filter((t) => {
         if (!q) return true;
         const cat = data.categories.find((c) => c.id === t.categoryId)?.name ?? '';
@@ -133,12 +145,12 @@ export function Records({
 
   const accountsForFilter = data.accounts.filter((a) => !a.archived || a.id === accountId || data.txns.some((t) => t.accountId === a.id));
 
-  if ((accountView && !account) || (categoryView && !category))
+  if ((accountView && !account) || (categoryView && !category) || (budgetView && !subject))
     return (
       <main className="screen">
-        <Header title={accountView ? 'Account' : 'Category'} left={<BackLink to={back} />} />
+        <Header title={accountView ? 'Account' : budgetView ? 'Budget' : 'Category'} left={<BackLink to={back} />} />
         <div className="card">
-          <Empty icon={accountView ? 'bank' : 'tag'} title={`This ${accountView ? 'account' : 'category'} no longer exists`} text="It may have been deleted on another device." />
+          <Empty icon={accountView ? 'bank' : budgetView ? 'target' : 'tag'} title={`This ${accountView ? 'account' : budgetView ? 'budget' : 'category'} no longer exists`} text="It may have been deleted on another device." />
         </div>
       </main>
     );
@@ -168,13 +180,15 @@ export function Records({
           >
             <Icon name={searching ? 'close' : 'search'} />
           </button>
-          {subject && (
-            <button className="btn-icon" aria-label={account ? 'Edit account' : 'Edit category'} title={account ? 'Edit account' : 'Edit category'} onClick={() => setEditing(true)}>
+          {subject && budgetView !== 'income' && (
+            <button className="btn-icon" aria-label={account ? 'Edit account' : budgetView ? 'Edit budget' : 'Edit category'} title={account ? 'Edit account' : budgetView ? 'Edit budget' : 'Edit category'} onClick={() => setEditing(true)}>
               <Icon name="edit" />
             </button>
           )}
         </div>
       </header>
+
+      {budgetView && subject && <BudgetCard budgetId={budgetView} limit={budget?.limit} spent={expense} start={start} end={end} color={budgetCat?.color} />}
 
       {category && <CategoryCard key={category.id} categoryId={category.id} total={category.type === 'income' ? income : expense} count={list.length} label={period === 'all' ? 'all time' : periodLabel(period, start, end)} />}
 
@@ -220,6 +234,7 @@ export function Records({
         </label>
       )}
 
+      {!budgetView && (
       <Segmented<Period>
         label="View by"
         value={period}
@@ -236,6 +251,7 @@ export function Records({
           { value: 'custom', label: 'Custom' },
         ]}
       />
+      )}
 
       {period === 'all' ? null : period === 'custom' ? (
         <button className="month-nav" style={{ border: 0, justifyContent: 'center', gap: 10, height: 52 }} onClick={() => setCustomOpen(true)}>
@@ -255,7 +271,7 @@ export function Records({
         </div>
       )}
 
-      {!category && (
+      {!category && !budgetView && (
       <div className="grid2" style={{ gridTemplateColumns: account ? 'minmax(0, 1fr)' : 'minmax(0, 1.4fr) minmax(0, 1fr)', gap: 8 }}>
         <select className="input" aria-label="Type" value={filter} onChange={(e) => setFilter(e.target.value as Filter)} style={{ height: 46 }}>
           <option value="all">All types</option>
@@ -297,7 +313,7 @@ export function Records({
       {list.length > 0 && (
         <p className="list-count" aria-live="polite">
           <strong>{list.length.toLocaleString()}</strong> {list.length === 1 ? 'transaction' : 'transactions'}
-          {filter === 'all' && !category && (
+          {filter === 'all' && !category && !budgetView && (
             <span className="muted">
               {[
                 ['expense', 'expense', 'expenses'],
@@ -357,6 +373,22 @@ export function Records({
           }}
           onDelete={(id) => {
             update((d) => ({ ...d, accounts: d.accounts.filter((x) => x.id !== id) }));
+            setEditing(false);
+            go(back);
+          }}
+        />
+      )}
+
+      {editing && budgetView && budgetView !== 'income' && (
+        <BudgetSheet
+          budget={data.budgets.find((b) => b.id === budgetView) ?? null}
+          onClose={() => setEditing(false)}
+          onSave={(b) => {
+            update((d) => ({ ...d, budgets: d.budgets.map((x) => (x.id === b.id ? b : x)) }));
+            setEditing(false);
+          }}
+          onDelete={(id) => {
+            update((d) => ({ ...d, budgets: d.budgets.filter((x) => x.id !== id) }));
             setEditing(false);
             go(back);
           }}
@@ -485,6 +517,60 @@ function CategoryCard({ categoryId, total, count, label }: { categoryId: string;
       <span className="dark-muted" style={{ fontSize: 12 }}>
         Total for {label}
         {avg !== null ? `. Average over the last ${months} full month${months === 1 ? '' : 's'}.` : ''}
+      </span>
+    </section>
+  );
+}
+
+/** Top card on a budget's page: spent against the limit for the month shown. */
+function BudgetCard({ budgetId, limit, spent, start, end }: { budgetId: string; limit?: number; spent: number; start: Date; end: Date; color?: string }) {
+  const { cur } = useStore();
+  const now = new Date();
+  const current = now >= start && now < end;
+  const daysLeft = current ? Math.max(1, Math.ceil((end.getTime() - now.getTime()) / 86_400_000)) : 0;
+  if (!limit)
+    return (
+      <section className="dark-card">
+        <span className="dark-muted">{budgetId === 'income' ? 'No income this month, so no monthly budget.' : 'This budget doesn’t apply in this month.'}</span>
+        <div className="big-num">{money(spent, cur)}</div>
+        <span className="dark-muted" style={{ fontSize: 12 }}>Spent in {monthLabel(start)}</span>
+      </section>
+    );
+  const left = limit - spent;
+  const pct = (spent / limit) * 100;
+  const tone = left < 0 ? '#ff6b6b' : pct > 90 ? '#ffa94d' : '#63e6be';
+  return (
+    <section className="dark-card" aria-label="Budget">
+      <span className="dark-muted">
+        {budgetId === 'income' ? `${monthLabel(start)} · your income` : monthLabel(start)}
+      </span>
+      <div className="big-num" style={{ color: left < 0 ? '#ff6b6b' : undefined }}>
+        {left < 0 ? `${money(-left, cur)} over` : `${money(left, cur)} left`}
+      </div>
+      <div className="bud-bar" role="img" aria-label={`${Math.round(pct)}% used`}>
+        <span style={{ width: `${Math.min(100, pct)}%`, background: tone }} />
+      </div>
+      <div className="grid2">
+        <div className="mini-pill">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+            <span style={{ fontSize: 11, color: '#b4bccb' }}>Spent</span>
+            <span className="bud-spent" style={{ fontSize: 15, fontWeight: 700, color: '#ffa94d', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {money(spent, cur)}
+            </span>
+          </div>
+        </div>
+        <div className="mini-pill">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+            <span style={{ fontSize: 11, color: '#b4bccb' }}>{budgetId === 'income' ? 'Income' : 'Budget'}</span>
+            <span className="bud-limit" style={{ fontSize: 15, fontWeight: 700, color: '#eef1f6', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {money(limit, cur)}
+            </span>
+          </div>
+        </div>
+      </div>
+      <span className="dark-muted" style={{ fontSize: 12 }}>
+        {Math.round(pct)}% used
+        {current && left > 0 ? ` · about ${money(Math.floor(left / daysLeft), cur)} a day for the ${daysLeft} day${daysLeft === 1 ? '' : 's'} left` : ''}
       </span>
     </section>
   );
