@@ -53,7 +53,7 @@ Ledgerly has its **own Firebase project, `ledgerly-f2170`** ([console](https://c
 | Google Drive backups | the Drive app folder, files named `ledgerly-backup-*` (newest 10 kept) |
 | Website contact form | Firestore `feedback` |
 
-Firestore location: `nam5` (United States). Data is encrypted on the device with the PIN or password before upload; the account alone can't open it.
+Data is encrypted on the device with the PIN or password before upload; the account alone can't open it.
 
 ### Setup (done)
 1. **Firestore rules**: [`firestore.rules`](firestore.rules) (published): each account reads and writes only its own copy, anyone can send a contact message but nobody can read them from outside the console, everything else is denied.
