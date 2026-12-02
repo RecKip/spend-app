@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "704765692147-f3ao550j246ds9gplb69fi22io1aqr9p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ledgerly.app",
+            "certificate_hash": "fbaa5a43a4bec822639ed58815ff371666f8a761"
+          }
+        },
+        {
           "client_id": "704765692147-ms59j0ur50menh2nvfd95aflp16jiraq.apps.googleusercontent.com",
           "client_type": 3
         }

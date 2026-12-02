@@ -42,22 +42,24 @@ For the Play Store you'll need a signed release build (`./gradlew bundleRelease`
 - `src/screens/` – Home, Records, AddRecord, Reports, Budgets, Accounts, Settings, Lock
 - `src/seed.ts` – default categories and the optional sample data
 
-## Website contact form
+## Firebase (own project)
 
-The contact form on the website saves messages to the `feedback` collection in Firestore (project `ledgerly-f2170`). Read them in the Firebase console under Firestore Database → `feedback`.
+Ledgerly has its **own Firebase project, `ledgerly-f2170`** ([console](https://console.firebase.google.com/project/ledgerly-f2170)), kept separate from PassKey Vault (`passkey-vault-dc071`) and RecKip (`reckip-22a1f`) so each app can be managed, billed and handed over on its own. All three use the same layout:
 
-Add this block inside `match /databases/{database}/documents { … }` in your Firestore rules. It lets anyone create a message but nobody read, change or delete one from outside the console:
+| What | Where |
+|---|---|
+| Sign-in (email/password, Google) | Firebase Authentication |
+| Encrypted data for sync | Firestore `users/{uid}` + `users/{uid}/chunks/{n}` |
+| Google Drive backups | the Drive app folder, files named `ledgerly-backup-*` (newest 10 kept) |
+| Website contact form | Firestore `feedback` |
 
-```
-match /feedback/{id} {
-  allow create: if request.resource.data.keys().hasOnly(['kind', 'name', 'email', 'message', 'source', 'createdAt'])
-    && request.resource.data.kind in ['feedback', 'idea', 'problem', 'question']
-    && request.resource.data.message is string
-    && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 2000
-    && request.resource.data.name is string && request.resource.data.name.size() <= 100
-    && request.resource.data.email is string && request.resource.data.email.size() <= 200
-    && request.resource.data.source == 'website'
-    && request.resource.data.createdAt is timestamp;
-  allow read, update, delete: if false;
-}
-```
+Firestore location: `nam5` (United States). Data is encrypted on the device with the PIN or password before upload; the account alone can't open it.
+
+### Setup (done)
+1. **Firestore rules**: [`firestore.rules`](firestore.rules) (published): each account reads and writes only its own copy, anyone can send a contact message but nobody can read them from outside the console, everything else is denied.
+2. **Authentication**: Email/Password and Google providers enabled; `fahadrazacc.github.io` added to authorized domains. Google Drive API enabled for backups. OAuth consent screen: external, in production.
+3. **Android app** `com.ledgerly.app` registered with SHA-1 `FB:AA:5A:43:A4:BE:C8:22:63:9E:D5:88:15:FF:37:16:66:F8:A7:61` and SHA-256 of the committed test key; `android/app/google-services.json` is in the repo. Add the Play Store key's SHA-1 there too when you publish.
+4. **iPhone**: the Firebase sign-in plugin is added on iOS once `GoogleService-Info.plist` is in place; email sign-in works in the meantime (same as PassKey Vault).
+5. **Check**: `.github/workflows/cloud-check.yml` runs `tool/cloud_check.sh` whenever the config, rules or `google-services.json` change (or by hand from the Actions tab). It signs up a throwaway account, checks sign-in, the website's authorized domain, Firestore and the rules, the contact form, the Drive API and the Android SHA-1, then deletes the account.
+
+Read contact form messages in Firestore Database → `feedback`.
