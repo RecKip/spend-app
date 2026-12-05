@@ -28,15 +28,12 @@ export interface DriveFile {
   size?: string;
 }
 
-const PREFIXES = ['reckip-spend-backup-', 'ledgerly-backup-'];
-
 export async function listDriveBackups(): Promise<DriveFile[]> {
   // The app folder is shared with the other apps in this Firebase project (e.g. PassKey Vault),
   // so only list (and tidy up) RecKip Spend's own backup files.
-  // Backups made before the rename to RecKip Spend are named ledgerly-backup-*, so list both.
-  const q = encodeURIComponent("(name contains 'reckip-spend-backup-' or name contains 'ledgerly-backup-') and trashed = false");
+  const q = encodeURIComponent("name contains 'reckip-spend-backup-' and trashed = false");
   const r = await api(`/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=createdTime%20desc&pageSize=50&fields=files(id,name,createdTime,size)`);
-  return (((await r.json()).files ?? []) as DriveFile[]).filter((f) => PREFIXES.some((p) => f.name.startsWith(p)));
+  return (((await r.json()).files ?? []) as DriveFile[]).filter((f) => f.name.startsWith('reckip-spend-backup-'));
 }
 
 export async function backupToDrive(): Promise<DriveFile> {

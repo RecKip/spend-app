@@ -1,4 +1,4 @@
-package com.ledgerly.app;
+package com.reckip.spend;
 
 import com.getcapacitor.BridgeActivity;
 

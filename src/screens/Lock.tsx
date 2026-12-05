@@ -308,7 +308,7 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
       {authOpen && <AuthSheet onClose={() => setAuthOpen(false)} onDone={afterSignIn} />}
       <input ref={fileRef} type="file" hidden onChange={(e) => restore(e.target.files?.[0])} />
       <div className="muted small" style={{ textAlign: 'center' }}>
-        Already use RecKip Spend? Sign in to get your data back, or restore a backup file (look in <strong>Documents → RecKip Spend</strong>, or <strong>Documents → Ledgerly</strong> for older ones).
+        Already use RecKip Spend? Sign in to get your data back, or restore a backup file (look in <strong>Documents → RecKip Spend</strong>).
       </div>
       <div className="muted small" style={{ fontWeight: 600 }}>
         or start fresh

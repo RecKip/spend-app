@@ -10,7 +10,8 @@ export const notifyOf = (d: AppData) => ({ ...DEFAULT_NOTIFY, ...(d.settings.not
 export const canNotify = () => Capacitor.isNativePlatform();
 
 const plugin = () => import('@capacitor/local-notifications');
-const CHANNEL = 'ledgerly-reminders';
+const CHANNEL = 'reckip-spend-reminders';
+const ICON = 'ic_stat_reckip_spend';
 
 export async function notificationPermission(): Promise<'granted' | 'denied' | 'prompt'> {
   if (!canNotify()) return 'denied';
@@ -80,7 +81,7 @@ async function resync(data: AppData) {
   const cur = data.settings.currency;
   const now = Date.now();
   const list: Parameters<typeof LocalNotifications.schedule>[0]['notifications'] = [];
-  const base = { channelId: CHANNEL, smallIcon: 'ic_stat_ledgerly', iconColor: '#3B5BDB' };
+  const base = { channelId: CHANNEL, smallIcon: ICON, iconColor: '#3B5BDB' };
 
   if (n.daily) {
     const [hour, minute] = n.dailyTime.split(':').map(Number);
@@ -137,7 +138,7 @@ export function budgetAlert(before: AppData, after: AppData, categoryId?: string
 export async function notifyNow(title: string, body: string) {
   if (!canNotify() || (await notificationPermission()) !== 'granted') return;
   const { LocalNotifications } = await plugin();
-  await LocalNotifications.schedule({ notifications: [{ id: nid(title + Date.now()), title, body, channelId: CHANNEL, smallIcon: 'ic_stat_ledgerly', iconColor: '#3B5BDB', schedule: { at: new Date(Date.now() + 1000) } }] });
+  await LocalNotifications.schedule({ notifications: [{ id: nid(title + Date.now()), title, body, channelId: CHANNEL, smallIcon: ICON, iconColor: '#3B5BDB', schedule: { at: new Date(Date.now() + 1000) } }] });
 }
 
 export const upcoming = (data: AppData, days = 7): Reminder[] => {

@@ -4,7 +4,8 @@
 import { Capacitor } from '@capacitor/core';
 import { getMeta, setMeta } from './vault';
 
-const SERVER = 'com.ledgerly.app.vault';
+const SERVER = 'com.reckip.spend.vault';
+const USER = 'reckip-spend';
 const plugin = () => import('@capgo/capacitor-native-biometric');
 
 export const isNativeApp = () => Capacitor.isNativePlatform();
@@ -29,7 +30,7 @@ export const biometricEnabled = () => isNativeApp() && getMeta().biometric;
 export async function enableBiometric(passcode: string) {
   const { NativeBiometric, AccessControl } = await plugin();
   await NativeBiometric.verifyIdentity({ title: `Turn on ${bioName()} unlock`, reason: 'Confirm it is you', negativeButtonText: 'Cancel' });
-  await NativeBiometric.setCredentials({ username: 'ledgerly', password: passcode, server: SERVER, accessControl: AccessControl.BIOMETRY_CURRENT_SET });
+  await NativeBiometric.setCredentials({ username: USER, password: passcode, server: SERVER, accessControl: AccessControl.BIOMETRY_CURRENT_SET });
   setMeta({ biometric: true });
 }
 
@@ -55,7 +56,7 @@ export async function refreshBiometric(passcode: string) {
   if (!biometricEnabled()) return;
   try {
     const { NativeBiometric, AccessControl } = await plugin();
-    await NativeBiometric.setCredentials({ username: 'ledgerly', password: passcode, server: SERVER, accessControl: AccessControl.BIOMETRY_CURRENT_SET });
+    await NativeBiometric.setCredentials({ username: USER, password: passcode, server: SERVER, accessControl: AccessControl.BIOMETRY_CURRENT_SET });
   } catch {
     await disableBiometric();
   }

@@ -1,5 +1,4 @@
-// Backups saved on the phone itself, in the shared Documents/RecKip Spend folder
-// (backups from before the rename stay in Documents/Ledgerly and can still be restored).
+// Backups saved on the phone itself, in the shared Documents/RecKip Spend folder.
 // That folder is not removed when the app is uninstalled, so a backup there can be restored
 // after a reinstall (via "Restore from a backup file", which opens the phone's file picker).
 // The file is the encrypted vault, so it is unreadable without the PIN or password.

@@ -45,8 +45,8 @@ interface LocalSync {
   localAt?: number;
   lastAt?: number;
 }
-const KEY = 'ledgerly.sync.v1';
-const FLAG = 'ledgerly.cloud';
+const KEY = 'reckip-spend.sync.v1';
+const FLAG = 'reckip-spend.cloud';
 function readLocal(uid: string): LocalSync {
   try {
     const l = JSON.parse(store.get(KEY) || 'null') as LocalSync | null;

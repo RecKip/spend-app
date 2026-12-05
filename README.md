@@ -50,7 +50,7 @@ RecKip Spend has its **own Firebase projects** in the RecKip Google Cloud organi
 |---|---|
 | Sign-in (email/password, Google) | Firebase Authentication |
 | Encrypted data for sync | Firestore `users/{uid}` + `users/{uid}/chunks/{n}` |
-| Google Drive backups | the Drive app folder, files named `reckip-spend-backup-*` (older ones `ledgerly-backup-*`; newest 10 kept) |
+| Google Drive backups | the Drive app folder, files named `reckip-spend-backup-*` (newest 10 kept) |
 | Website contact form | Firestore `feedback` |
 
 Data is encrypted on the device with the PIN or password before upload; the account alone can't open it. Firestore location: `nam5` (United States). Plan: Spark (free).

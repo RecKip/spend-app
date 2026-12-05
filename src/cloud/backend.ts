@@ -37,7 +37,7 @@ export interface Backend {
 let backend: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
   if (!backend) {
-    const mock = (window as unknown as { __LEDGERLY_CLOUD_MOCK?: string }).__LEDGERLY_CLOUD_MOCK;
+    const mock = (window as unknown as { __RECKIP_SPEND_CLOUD_MOCK?: string }).__RECKIP_SPEND_CLOUD_MOCK;
     backend = mock ? import('./mock').then((m) => m.createMock(mock)) : import('./firebase').then((m) => m.createFirebase());
   }
   return backend;
