@@ -25,7 +25,7 @@
   const form = document.getElementById('contact-form');
   const status = form && form.querySelector('.form-status');
   const ENDPOINT =
-    'https://firestore.googleapis.com/v1/projects/ledgerly-f2170/databases/(default)/documents/feedback?key=AIzaSyDBpxfpda1K1t5fxB1y5S0a67LjSRuMr10';
+    'https://firestore.googleapis.com/v1/projects/reckip-spend-prod/databases/(default)/documents/feedback?key=AIzaSyAYXlJoL44SLlkBEIBqeFbX7twjxWFWPyM';
   const say = (text, kind) => {
     status.textContent = text;
     status.dataset.kind = kind || '';
