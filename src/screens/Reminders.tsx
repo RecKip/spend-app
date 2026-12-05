@@ -52,7 +52,7 @@ export function NotificationBanner() {
   if (perm === 'granted' || perm === null || !notifyOf(data).payments) return null;
   return (
     <div className="note" style={{ justifyContent: 'space-between' }}>
-      <span>Allow notifications so Ledgerly can remind you when payments are due.</span>
+      <span>Allow notifications so RecKip Spend can remind you when payments are due.</span>
       <button className="btn primary small" onClick={async () => setPerm((await askNotificationPermission()) ? 'granted' : 'denied')}>
         Allow
       </button>

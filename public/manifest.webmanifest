@@ -1,6 +1,6 @@
 {
-  "name": "Ledgerly — Expense Manager",
-  "short_name": "Ledgerly",
+  "name": "RecKip Spend — Expense Manager",
+  "short_name": "RecKip Spend",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

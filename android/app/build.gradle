@@ -1,7 +1,7 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.ledgerly.app"
+    namespace = "com.reckip.spend"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "com.reckip.spend"
@@ -21,10 +21,10 @@ android {
     // Before a Play Store release, create a private release key and keep it out of the repo.
     signingConfigs {
         test {
-            storeFile file("ledgerly-test.keystore")
-            storePassword "ledgerly-test"
-            keyAlias "ledgerly"
-            keyPassword "ledgerly-test"
+            storeFile file("reckip-spend-test.keystore")
+            storePassword "reckip-spend-test"
+            keyAlias "reckip-spend"
+            keyPassword "reckip-spend-test"
         }
     }
     buildTypes {

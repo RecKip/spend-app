@@ -116,7 +116,7 @@ function Unlock({ onOpen, onReset }: { onOpen: (s: Session, d: AppData) => void;
   const leave = async (signIn: boolean) => {
     const user = syncState().user;
     const msg = user
-      ? `This removes Ledgerly's data from this device. Your synced data stays in ${user.email ?? 'your account'}.`
+      ? `This removes RecKip Spend's data from this device. Your synced data stays in ${user.email ?? 'your account'}.`
       : `You're not signed in to an account, so the data on this device will be removed. You can only get it back from a backup file.`;
     if (!(await ask(msg, { ok: signIn ? 'Continue' : 'Log out' }))) return;
     wipeVault();
@@ -211,7 +211,7 @@ function Unlock({ onOpen, onReset }: { onOpen: (s: Session, d: AppData) => void;
       <button className="link" onClick={() => setForgot(true)}>
         Forgot {isPin ? 'PIN' : 'password'}?
       </button>
-      <span className="muted small">Ledgerly {__APP_VERSION__}</span>
+      <span className="muted small">RecKip Spend {__APP_VERSION__}</span>
     </main>
   );
 }
@@ -280,7 +280,7 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
     <main className="lock" style={{ justifyContent: 'flex-start', paddingTop: 48 }}>
       <Logo />
       <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800 }}>Welcome to Ledgerly</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 800 }}>Welcome to RecKip Spend</h1>
         <span className="muted" style={{ fontSize: 14 }}>
           Track spending, budgets and accounts. Your data is encrypted with your PIN or password.
         </span>
@@ -298,7 +298,7 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
       ) : (
         <button type="button" className="btn primary block" onClick={() => setAuthOpen(true)}>
           <Icon name="user" size={18} />
-          Sign in to your Ledgerly account
+          Sign in to your RecKip Spend account
         </button>
       )}
       <button type="button" className="btn secondary block" onClick={() => fileRef.current?.click()}>
@@ -308,7 +308,7 @@ function Setup({ onOpen, onRestored, startSignIn = false }: { onOpen: (s: Sessio
       {authOpen && <AuthSheet onClose={() => setAuthOpen(false)} onDone={afterSignIn} />}
       <input ref={fileRef} type="file" hidden onChange={(e) => restore(e.target.files?.[0])} />
       <div className="muted small" style={{ textAlign: 'center' }}>
-        Already use Ledgerly? Sign in to get your data back, or restore a backup file (look in <strong>Documents → Ledgerly</strong>).
+        Already use RecKip Spend? Sign in to get your data back, or restore a backup file (look in <strong>Documents → RecKip Spend</strong>).
       </div>
       <div className="muted small" style={{ fontWeight: 600 }}>
         or start fresh
@@ -400,7 +400,7 @@ function RestoreFromAccount({ remote, email, onOpen, onCancel }: { remote: Remot
       <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 6 }}>
         <h1 style={{ fontSize: 22, fontWeight: 800 }}>Your data is ready</h1>
         <span className="muted" style={{ fontSize: 14 }}>
-          Signed in as <strong>{email}</strong>. Enter your Ledgerly {isPin ? 'PIN' : 'password'} to open it on this device.
+          Signed in as <strong>{email}</strong>. Enter your RecKip Spend {isPin ? 'PIN' : 'password'} to open it on this device.
         </span>
       </div>
       {isPin ? (
@@ -424,7 +424,7 @@ function RestoreFromAccount({ remote, email, onOpen, onCancel }: { remote: Remot
             if (pass) tryIt(pass);
           }}
         >
-          <input className="input" type="password" aria-label="Ledgerly password" value={pass} onChange={(e) => setPass(e.target.value)} autoFocus />
+          <input className="input" type="password" aria-label="RecKip Spend password" value={pass} onChange={(e) => setPass(e.target.value)} autoFocus />
           {error && <div className="error" role="alert">{error}</div>}
           <button className="btn primary block" disabled={busy || !pass}>
             {busy ? 'Opening…' : 'Open my data'}

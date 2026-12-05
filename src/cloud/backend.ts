@@ -37,7 +37,7 @@ export interface Backend {
 let backend: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
   if (!backend) {
-    const mock = (window as unknown as { __LEDGERLY_CLOUD_MOCK?: string }).__LEDGERLY_CLOUD_MOCK;
+    const mock = (window as unknown as { __RECKIP_SPEND_CLOUD_MOCK?: string }).__RECKIP_SPEND_CLOUD_MOCK;
     backend = mock ? import('./mock').then((m) => m.createMock(mock)) : import('./firebase').then((m) => m.createFirebase());
   }
   return backend;
@@ -61,7 +61,7 @@ export function friendly(e: unknown): string {
     'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups and try again.',
     'auth/unauthorized-domain': 'This website is not yet allowed in Firebase (Authentication → Settings → Authorized domains).',
     'auth/operation-not-allowed': 'This sign-in method is not turned on in Firebase yet.',
-    'auth/credential-already-in-use': 'That Google account is already used by another Ledgerly account.',
+    'auth/credential-already-in-use': 'That Google account is already used by another RecKip Spend account.',
     'auth/requires-recent-login': 'Please sign in again and retry.',
     'permission-denied': 'The cloud refused access. Check the Firestore rules.',
     unavailable: "Can't reach the cloud right now. We'll retry automatically.",

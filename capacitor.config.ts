@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.reckip.spend',
-  appName: 'Ledgerly',
+  appName: 'RecKip Spend',
   webDir: 'dist',
   android: { backgroundColor: '#F4F5F9' },
   ios: {
@@ -13,7 +13,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SystemBars: { insetsHandling: 'css', initialViewportFitValueHint: 'cover' },
-    LocalNotifications: { smallIcon: 'ic_stat_ledgerly', iconColor: '#3B5BDB' },
+    LocalNotifications: { smallIcon: 'ic_stat_reckip_spend', iconColor: '#3B5BDB' },
     // Native Google sign-in on Android; the Firebase JS SDK then signs in with the returned token.
     FirebaseAuthentication: { skipNativeAuth: true, providers: ['google.com'] },
   },

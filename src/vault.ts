@@ -5,8 +5,11 @@
 
 import type { AppData } from './types';
 
-const VAULT_KEY = 'ledgerly.vault.v1';
-const META_KEY = 'ledgerly.meta.v1';
+const VAULT_KEY = 'reckip-spend.vault.v1';
+const META_KEY = 'reckip-spend.meta.v1';
+/** Backup file id. Files made before the rename say "ledgerly" and still restore. */
+const BACKUP_APP = 'reckip-spend';
+const OLD_BACKUP_APPS = ['ledgerly'];
 const ITERATIONS = 310_000;
 
 const enc = new TextEncoder();
@@ -34,6 +37,7 @@ function removeItem(k: string) {
     delete memory[k];
   }
 }
+
 
 const toB64 = (b: Uint8Array) => {
   let s = '';
@@ -151,14 +155,14 @@ export function exportBackup(): string | null {
   const raw = getItem(VAULT_KEY);
   if (!raw) return null;
   const m = getMeta();
-  return JSON.stringify({ app: 'ledgerly', exportedAt: new Date().toISOString(), pinLength: m.pinLength, kind: m.kind, vault: JSON.parse(raw) });
+  return JSON.stringify({ app: BACKUP_APP, exportedAt: new Date().toISOString(), pinLength: m.pinLength, kind: m.kind, vault: JSON.parse(raw) });
 }
 
 export function importBackup(text: string) {
   const parsed = JSON.parse(text);
   const vault = parsed.vault as VaultBlob | undefined;
-  if (parsed.app !== 'ledgerly' || !vault || !vault.salt || !vault.iv || !vault.data) {
-    throw new Error('This is not a Ledgerly backup file');
+  if ((parsed.app !== BACKUP_APP && !OLD_BACKUP_APPS.includes(parsed.app)) || !vault || !vault.salt || !vault.iv || !vault.data) {
+    throw new Error('This is not a RecKip Spend backup file');
   }
   setItem(VAULT_KEY, JSON.stringify(vault));
   setItem(META_KEY, JSON.stringify({ pinLength: parsed.pinLength ?? 4, kind: parsed.kind === 'password' ? 'password' : 'pin', biometric: false }));
@@ -214,10 +218,10 @@ export async function adoptSession(session: Session, data: AppData, kind: 'pin' 
 
 /** A stable random id for this device (not secret). */
 export function deviceId() {
-  let id = getItem('ledgerly.device');
+  let id = getItem('reckip-spend.device');
   if (!id) {
     id = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    setItem('ledgerly.device', id);
+    setItem('reckip-spend.device', id);
   }
   return id;
 }

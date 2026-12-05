@@ -1,5 +1,5 @@
-// Ledgerly service worker: keeps the app working offline. Data never leaves the device.
-const CACHE = 'ledgerly-v1';
+// RecKip Spend service worker: keeps the app working offline. Data never leaves the device.
+const CACHE = 'reckip-spend-v1';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])));
   self.skipWaiting();
