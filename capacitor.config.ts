@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.ledgerly.app',
+  appId: 'com.reckip.spend',
   appName: 'Ledgerly',
   webDir: 'dist',
   android: { backgroundColor: '#F4F5F9' },

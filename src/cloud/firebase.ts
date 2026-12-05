@@ -4,12 +4,12 @@ import { Capacitor } from '@capacitor/core';
 import type { Backend, CloudUser, Remote, RemoteMeta } from './backend';
 
 export const FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyDBpxfpda1K1t5fxB1y5S0a67LjSRuMr10',
-  authDomain: 'ledgerly-f2170.firebaseapp.com',
-  projectId: 'ledgerly-f2170',
-  storageBucket: 'ledgerly-f2170.firebasestorage.app',
-  messagingSenderId: '704765692147',
-  appId: '1:704765692147:web:bd35896daf84a98023cf86',
+  apiKey: 'AIzaSyAYXlJoL44SLlkBEIBqeFbX7twjxWFWPyM',
+  authDomain: 'reckip-spend-prod.firebaseapp.com',
+  projectId: 'reckip-spend-prod',
+  storageBucket: 'reckip-spend-prod.firebasestorage.app',
+  messagingSenderId: '902820332752',
+  appId: '1:902820332752:web:86d3c6ba2fbf30663a8ad5',
 };
 
 const CHUNK = 700_000; // Firestore documents max out at 1 MB
