@@ -57,7 +57,7 @@ Data is encrypted on the device with the PIN or password before upload; the acco
 
 ### Setup (done)
 1. **Firestore rules**: [`firestore.rules`](firestore.rules) (published): each account reads and writes only its own copy, anyone can send a contact message but nobody can read them from outside the console, everything else is denied.
-2. **Authentication**: Email/Password and Google providers enabled; `fahadrazacc.github.io` added to authorized domains. Google Drive API enabled for backups. OAuth consent screen: external, in production.
+2. **Authentication**: Email/Password and Google providers enabled; `reckip.github.io` added to authorized domains. Google Drive API enabled for backups. OAuth consent screen: external, in production.
 3. **Android app** `com.ledgerly.app` registered with SHA-1 `FB:AA:5A:43:A4:BE:C8:22:63:9E:D5:88:15:FF:37:16:66:F8:A7:61` and SHA-256 of the committed test key; `android/app/google-services.json` is in the repo. Add the Play Store key's SHA-1 there too when you publish.
 4. **iPhone**: the Firebase sign-in plugin is added on iOS once `GoogleService-Info.plist` is in place; email sign-in works in the meantime (same as PassKey Vault).
 5. **Check**: `.github/workflows/cloud-check.yml` runs `tool/cloud_check.sh` whenever the config, rules or `google-services.json` change (or by hand from the Actions tab). It signs up a throwaway account, checks sign-in, the website's authorized domain, Firestore and the rules, the contact form, the Drive API and the Android SHA-1, then deletes the account.
