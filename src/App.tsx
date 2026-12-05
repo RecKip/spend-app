@@ -146,7 +146,7 @@ function Shell() {
             <span className="tile" style={{ width: 34, height: 34, borderRadius: 11, background: 'var(--accent)', color: '#fff' }}>
               <Icon name="savings" size={18} stroke={2} />
             </span>
-            Ledgerly
+            RecKip Spend
           </span>
           {navItem(NAV[0])}
           {navItem(NAV[1])}

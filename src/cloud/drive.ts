@@ -1,4 +1,4 @@
-// Backups to the user's Google Drive, in the hidden app folder (only Ledgerly can see it).
+// Backups to the user's Google Drive, in the hidden app folder (only RecKip Spend can see it).
 import { getBackend } from './backend';
 import { exportBackup } from '../vault';
 
@@ -17,7 +17,7 @@ async function api(path: string, init: RequestInit = {}) {
   const t = await getToken();
   const r = await fetch(`https://www.googleapis.com${path}`, { ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${t}` } });
   if (r.status === 401) token = null;
-  if (!r.ok) throw new Error(r.status === 403 ? 'Google Drive refused access. Make sure the Google Drive API is enabled for the Ledgerly project.' : `Google Drive error (${r.status})`);
+  if (!r.ok) throw new Error(r.status === 403 ? 'Google Drive refused access. Make sure the Google Drive API is enabled for the RecKip Spend project.' : `Google Drive error (${r.status})`);
   return r;
 }
 
@@ -28,20 +28,23 @@ export interface DriveFile {
   size?: string;
 }
 
+const PREFIXES = ['reckip-spend-backup-', 'ledgerly-backup-'];
+
 export async function listDriveBackups(): Promise<DriveFile[]> {
   // The app folder is shared with the other apps in this Firebase project (e.g. PassKey Vault),
-  // so only list (and tidy up) Ledgerly's own backup files.
-  const q = encodeURIComponent("name contains 'ledgerly-backup-' and trashed = false");
+  // so only list (and tidy up) RecKip Spend's own backup files.
+  // Backups made before the rename to RecKip Spend are named ledgerly-backup-*, so list both.
+  const q = encodeURIComponent("(name contains 'reckip-spend-backup-' or name contains 'ledgerly-backup-') and trashed = false");
   const r = await api(`/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=createdTime%20desc&pageSize=50&fields=files(id,name,createdTime,size)`);
-  return (((await r.json()).files ?? []) as DriveFile[]).filter((f) => f.name.startsWith('ledgerly-backup-'));
+  return (((await r.json()).files ?? []) as DriveFile[]).filter((f) => PREFIXES.some((p) => f.name.startsWith(p)));
 }
 
 export async function backupToDrive(): Promise<DriveFile> {
   const text = exportBackup();
   if (!text) throw new Error('Nothing to back up yet');
   const stamp = new Date().toISOString().slice(0, 16).replace('T', '-').replace(':', '');
-  const meta = { name: `ledgerly-backup-${stamp}.json`, parents: ['appDataFolder'], mimeType: 'application/json' };
-  const boundary = 'ledgerly' + Math.random().toString(36).slice(2);
+  const meta = { name: `reckip-spend-backup-${stamp}.json`, parents: ['appDataFolder'], mimeType: 'application/json' };
+  const boundary = 'reckipspend' + Math.random().toString(36).slice(2);
   const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${boundary}--`;
   const r = await api(`/upload/drive/v3/files?uploadType=multipart&fields=id,name,createdTime,size`, { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${boundary}` }, body });
   const file = (await r.json()) as DriveFile;

@@ -40,7 +40,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ledgerly-debug-apk
+          name: reckip-spend-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish APK as a release (easy download on your phone)
@@ -48,10 +48,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk Ledgerly-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk RecKip-Spend-debug.apk
           TAG="build-${{ github.run_number }}"
-          gh release create "$TAG" Ledgerly-debug.apk \
-            --title "Ledgerly test build ${{ github.run_number }}" \
+          gh release create "$TAG" RecKip-Spend-debug.apk \
+            --title "RecKip Spend test build ${{ github.run_number }}" \
             --notes "Debug APK for testing. On Android: open the file, allow 'Install unknown apps' if asked, then Install." \
             --latest
 
@@ -67,5 +67,5 @@ jobs:
       - name: Upload website build
         uses: actions/upload-artifact@v4
         with:
-          name: ledgerly-website
+          name: reckip-spend-website
           path: dist

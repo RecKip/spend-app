@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks Ledgerly's Firebase project setup with the values in src/cloud/firebase.ts.
+# Checks RecKip Spend's Firebase project setup with the values in src/cloud/firebase.ts.
 # Same check as RecKip and PassKey Vault (each app has its own Firebase project).
 # Creates a throwaway account, checks Firestore and its rules, then deletes the account.
 set -u

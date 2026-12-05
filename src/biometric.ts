@@ -46,7 +46,7 @@ export async function disableBiometric() {
 /** Shows the fingerprint prompt and returns the stored passcode. */
 export async function unlockWithBiometric(): Promise<string> {
   const { NativeBiometric } = await plugin();
-  const c = await NativeBiometric.getSecureCredentials({ server: SERVER, title: 'Unlock Ledgerly', reason: 'Unlock Ledgerly' });
+  const c = await NativeBiometric.getSecureCredentials({ server: SERVER, title: 'Unlock RecKip Spend', reason: 'Unlock RecKip Spend' });
   return c.password;
 }
 

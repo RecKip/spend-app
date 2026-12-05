@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.reckip.spend',
-  appName: 'Ledgerly',
+  appName: 'RecKip Spend',
   webDir: 'dist',
   android: { backgroundColor: '#F4F5F9' },
   ios: {

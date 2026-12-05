@@ -61,7 +61,7 @@ export function AuthSheet({ onClose, onDone, startWith = 'signin' }: { onClose: 
   };
 
   return (
-    <Sheet title={mode === 'signup' ? 'Create your Ledgerly account' : 'Sign in to Ledgerly'} onClose={onClose}>
+    <Sheet title={mode === 'signup' ? 'Create your RecKip Spend account' : 'Sign in to RecKip Spend'} onClose={onClose}>
       <p className="muted small" style={{ margin: 0 }}>
         Use the same account on your phone and in the browser to keep your data in sync. Your records are encrypted with your PIN before they're uploaded.
       </p>
@@ -178,7 +178,7 @@ export function AccountPassSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet title={`Enter your account ${isPin ? 'PIN' : 'password'}`} onClose={onClose}>
       <p className="muted small" style={{ margin: 0 }}>
-        Your Ledgerly account was set up with a different {isPin ? 'PIN' : 'password'} (or it was changed on another device). Enter it once: this device will switch to it, and your data from both will be combined.
+        Your RecKip Spend account was set up with a different {isPin ? 'PIN' : 'password'} (or it was changed on another device). Enter it once: this device will switch to it, and your data from both will be combined.
       </p>
       {isPin ? (
         <>
@@ -316,7 +316,7 @@ export function CloudSection() {
               <span className="row-title" style={{ fontWeight: 700 }}>
                 Sync your phone and the web
               </span>
-              <span className="row-sub wrap">Sign in to use Ledgerly on more than one device. Data is encrypted with your PIN before upload.</span>
+              <span className="row-sub wrap">Sign in to use RecKip Spend on more than one device. Data is encrypted with your PIN before upload.</span>
             </span>
           </div>
           <button className="btn primary block" onClick={() => setSheet('auth')}>
@@ -353,7 +353,7 @@ export function DriveRows({ onRestored }: { onRestored: () => void }) {
         <IconTile icon="upload" color="#1971C2" />
         <span className="row-main">
           <span className="row-title">{busy ? 'Working…' : 'Back up to Google Drive'}</span>
-          <span className="row-sub wrap">Saved in a private Ledgerly folder in your Drive (keeps the last 10)</span>
+          <span className="row-sub wrap">Saved in a private RecKip Spend folder in your Drive (keeps the last 10)</span>
         </span>
         <Icon name="chevR" />
       </button>

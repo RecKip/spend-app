@@ -72,7 +72,7 @@ export function Profile() {
     if (turningOn && canNotify() && perm !== 'granted') {
       const ok = await askNotificationPermission();
       setPerm(ok ? 'granted' : 'denied');
-      if (!ok) toast('Notifications are blocked. Allow them in Android Settings → Apps → Ledgerly.');
+      if (!ok) toast('Notifications are blocked. Allow them in Android Settings → Apps → RecKip Spend.');
     }
     setSettings({ notify: { ...n, ...patch } });
   };
@@ -351,7 +351,7 @@ export function Profile() {
                 <IconTile icon="download" color="#087F5B" />
                 <span className="row-main">
                   <span className="row-title">Save backup to phone</span>
-                  <span className="row-sub wrap">{isIOS() ? `To the Files app (On My iPhone › Ledgerly). Removed if you delete the app, so also use Share or Google Drive` : `To Documents/${FOLDER} · kept if you uninstall the app`}</span>
+                  <span className="row-sub wrap">{isIOS() ? `To the Files app (On My iPhone › RecKip Spend). Removed if you delete the app, so also use Share or Google Drive` : `To Documents/${FOLDER} · kept if you uninstall the app`}</span>
                 </span>
                 <Icon name="chevR" />
               </button>
@@ -386,7 +386,7 @@ export function Profile() {
             className="row"
             onClick={() => {
               const b = exportBackup();
-              if (b) download(`ledgerly-backup-${stamp}.json`, b, 'application/json').then(() => toast(native ? 'Backup ready to share' : 'Backup downloaded')).catch((e: Error) => toast(e.message));
+              if (b) download(`reckip-spend-backup-${stamp}.json`, b, 'application/json').then(() => toast(native ? 'Backup ready to share' : 'Backup downloaded')).catch((e: Error) => toast(e.message));
             }}
           >
             <IconTile icon={native ? 'upload' : 'download'} color="#3B5BDB" />
@@ -405,7 +405,7 @@ export function Profile() {
             </span>
             <Icon name="chevR" />
           </button>
-          <button className="row" onClick={() => download(`ledgerly-records-${stamp}.csv`, toCsv(data), 'text/csv').then(() => toast('CSV exported')).catch((e: Error) => toast(e.message))}>
+          <button className="row" onClick={() => download(`reckip-spend-records-${stamp}.csv`, toCsv(data), 'text/csv').then(() => toast('CSV exported')).catch((e: Error) => toast(e.message))}>
             <IconTile icon="list" color="#0C8599" />
             <span className="row-main">
               <span className="row-title">Export records as CSV</span>
@@ -466,7 +466,7 @@ export function Profile() {
       </section>
 
       <p className="muted small" style={{ textAlign: 'center' }}>
-        Ledgerly {APP_VERSION} · {data.txns.length} records · encrypted on this device (AES-256-GCM)
+        RecKip Spend {APP_VERSION} · {data.txns.length} records · encrypted on this device (AES-256-GCM)
       </p>
 
       {sheet === 'edit' && <EditProfileSheet onClose={() => setSheet(null)} />}

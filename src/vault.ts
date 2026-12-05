@@ -5,6 +5,8 @@
 
 import type { AppData } from './types';
 
+// Storage keys and the backup file's app id keep the old "ledgerly" name on purpose:
+// renaming them would lose existing users' data and break restoring older backups.
 const VAULT_KEY = 'ledgerly.vault.v1';
 const META_KEY = 'ledgerly.meta.v1';
 const ITERATIONS = 310_000;
@@ -158,7 +160,7 @@ export function importBackup(text: string) {
   const parsed = JSON.parse(text);
   const vault = parsed.vault as VaultBlob | undefined;
   if (parsed.app !== 'ledgerly' || !vault || !vault.salt || !vault.iv || !vault.data) {
-    throw new Error('This is not a Ledgerly backup file');
+    throw new Error('This is not a RecKip Spend backup file');
   }
   setItem(VAULT_KEY, JSON.stringify(vault));
   setItem(META_KEY, JSON.stringify({ pinLength: parsed.pinLength ?? 4, kind: parsed.kind === 'password' ? 'password' : 'pin', biometric: false }));
