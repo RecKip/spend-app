@@ -1,42 +1,49 @@
 {
   "project_info": {
-    "project_number": "704765692147",
-    "project_id": "ledgerly-f2170",
-    "storage_bucket": "ledgerly-f2170.firebasestorage.app"
+    "project_number": "902820332752",
+    "project_id": "reckip-spend-prod",
+    "storage_bucket": "reckip-spend-prod.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:704765692147:android:1132928c251b067a23cf86",
+        "mobilesdk_app_id": "1:902820332752:android:f78869d1d536e6063a8ad5",
         "android_client_info": {
-          "package_name": "com.ledgerly.app"
+          "package_name": "com.reckip.spend"
         }
       },
       "oauth_client": [
         {
-          "client_id": "704765692147-f3ao550j246ds9gplb69fi22io1aqr9p.apps.googleusercontent.com",
+          "client_id": "902820332752-38fvgev2vv5knjp3gu2bkkons0m18pf1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.ledgerly.app",
+            "package_name": "com.reckip.spend",
             "certificate_hash": "fbaa5a43a4bec822639ed58815ff371666f8a761"
           }
         },
         {
-          "client_id": "704765692147-ms59j0ur50menh2nvfd95aflp16jiraq.apps.googleusercontent.com",
+          "client_id": "902820332752-r0l8k38ekd2dg44hdk5hmcnegdjh16na.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDR5NBjJnZlzIQGVgPG_6CjixJw4lP7YtY"
+          "current_key": "AIzaSyB69l8wDAO-hEAKx8W2ANLiQ2ceQeG03Eg"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "704765692147-ms59j0ur50menh2nvfd95aflp16jiraq.apps.googleusercontent.com",
+              "client_id": "902820332752-r0l8k38ekd2dg44hdk5hmcnegdjh16na.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "902820332752-e4gqjm32omortat8estj1bbvrmuetqcc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.reckip.spend"
+              }
             }
           ]
         }

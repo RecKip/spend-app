@@ -44,7 +44,7 @@ For the Play Store you'll need a signed release build (`./gradlew bundleRelease`
 
 ## Firebase (own project)
 
-Ledgerly has its **own Firebase project, `ledgerly-f2170`** ([console](https://console.firebase.google.com/project/ledgerly-f2170)), kept separate from PassKey Vault (`passkey-vault-dc071`) and RecKip (`reckip-22a1f`) so each app can be managed, billed and handed over on its own. All three use the same layout:
+RecKip Spend has its **own Firebase projects** in the RecKip Google Cloud organization (folder *Apps*, owner fahad@reckip.com): **`reckip-spend-prod`** ([console](https://console.firebase.google.com/project/reckip-spend-prod)), which the app uses, and `reckip-spend-dev` for testing. They are kept separate from RecKip Vault and RecKip Pass so each app can be managed, billed and handed over on its own. The old personal project `ledgerly-f2170` is no longer used. All apps use the same layout:
 
 | What | Where |
 |---|---|
@@ -53,7 +53,7 @@ Ledgerly has its **own Firebase project, `ledgerly-f2170`** ([console](https://c
 | Google Drive backups | the Drive app folder, files named `ledgerly-backup-*` (newest 10 kept) |
 | Website contact form | Firestore `feedback` |
 
-Data is encrypted on the device with the PIN or password before upload; the account alone can't open it.
+Data is encrypted on the device with the PIN or password before upload; the account alone can't open it. Firestore location: `nam5` (United States). Plan: Spark (free).
 
 ### Setup (done)
 1. **Firestore rules**: [`firestore.rules`](firestore.rules) (published): each account reads and writes only its own copy, anyone can send a contact message but nobody can read them from outside the console, everything else is denied.
