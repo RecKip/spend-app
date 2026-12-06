@@ -74,5 +74,16 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.902820332752-e4gqjm32omortat8estj1bbvrmuetqcc</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
