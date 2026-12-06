@@ -29,9 +29,16 @@ export function Lock({ onOpen }: { onOpen: (s: Session, d: AppData) => void }) {
 }
 
 function Logo() {
+  // RecKip Spend app icon (RecKip "Card stack" brand), drawn inline so it stays sharp at any size.
   return (
-    <span className="logo" aria-hidden="true">
-      <Icon name="savings" size={32} stroke={2} />
+    <span className="logo brand-logo" aria-hidden="true">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="16" fill="#0CA678" />
+        <rect x="16" y="13" width="38" height="28" rx="7" fill="#fff" fillOpacity=".38" />
+        <rect x="10" y="22" width="38" height="28" rx="7" fill="#fff" />
+        <path d="M20 42v-4M27 42v-8M34 42v-12" fill="none" stroke="#0CA678" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="40.5" cy="30" r="2.6" fill="#0CA678" />
+      </svg>
     </span>
   );
 }
