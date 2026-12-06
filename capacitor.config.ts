@@ -8,8 +8,8 @@ const config: CapacitorConfig = {
   ios: {
     backgroundColor: '#F4F5F9',
     contentInset: 'never',
-    // Firebase sign-in plugin is added on iPhone once GoogleService-Info.plist is in place
-    includePlugins: ['@capacitor/filesystem', '@capacitor/local-notifications', '@capacitor/share', '@capgo/capacitor-native-biometric'],
+    // Google sign-in on iPhone uses the Firebase plugin with ios/App/App/GoogleService-Info.plist
+    includePlugins: ['@capacitor-firebase/authentication', '@capacitor/filesystem', '@capacitor/local-notifications', '@capacitor/share', '@capgo/capacitor-native-biometric'],
   },
   plugins: {
     SystemBars: { insetsHandling: 'css', initialViewportFitValueHint: 'cover' },
